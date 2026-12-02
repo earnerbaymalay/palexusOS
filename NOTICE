@@ -1,0 +1,10 @@
+PalexusOS
+Copyright (c) 2026 earnerbaymalay and PalexusOS contributors
+
+Created by earnerbaymalay (https://github.com/earnerbaymalay), part of the Palexus studio.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). If you redistribute this software or a modified version of it, you must keep this NOTICE file and the copyright notices, and state any changes you made (Apache-2.0 section 4).
+
+Names and logos, including "PalexusOS" and "Palexus", are not licensed for use as the name or branding of a derivative product (Apache-2.0 section 6).
+
+Files that carry an SPDX-License-Identifier of GPL-3.0-or-later (the Calamares installer configuration and branding) remain under GPL-3.0-or-later; see LICENSES/. Third-party software shipped in the ISO (for example the Linux kernel and Arch Linux packages) keeps its own licences.

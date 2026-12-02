@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "PalexusOS: AI-native Linux distribution core modules"
 readme = "README.md"
 requires-python = ">=3.11"
-license = {text = "MIT"}
+license = { text = "Apache-2.0" }
 authors = [
     {name = "earnerbaymalay", email = "earnerbaymalay@gmail.com"},
 ]
@@ -18,7 +18,7 @@ classifiers = [
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Intended Audience :: System Administrators",
-    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",

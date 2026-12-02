@@ -17,7 +17,7 @@ One Brain, All Models, Zero Cloud Friction.
 [![Base](https://img.shields.io/badge/Base-Arch%20Linux-74c7ec?logo=archlinux&logoColor=74c7ec&style=flat-square&labelColor=11111b)](https://archlinux.org)
 [![Kernel](https://img.shields.io/badge/Kernel-linux--cachyos%20BORE-fab387?logo=linux&logoColor=fab387&style=flat-square&labelColor=11111b)](https://github.com/CachyOS/linux-cachyos)
 [![Telemetry](https://img.shields.io/badge/Telemetry-0%20%C2%B7%20Prime%20Directive-f38ba8?logo=privatedivision&logoColor=f38ba8&style=flat-square&labelColor=11111b)](#-the-prime-directive-zero-telemetry-sovereignty)
-[![License](https://img.shields.io/badge/License-MIT-cdd6f4?style=flat-square&labelColor=11111b)](LICENSE)
+[![License](https://img.shields.io/badge/License-Apache--2.0-cdd6f4?style=flat-square&labelColor=11111b)](LICENSE)
 
 <br/>
 
@@ -397,5 +397,13 @@ PalexusOS guarantees that no telemetry packet leaves your machine without your e
 <div align="center">
 <sub><code>◆ PALEXUS // NEURAL INTERFACE ONLINE</code></sub><br/><br/>
 <b>PalexusOS · Built for Sovereignty, Speed, and Intelligence.</b><br/>
-<sub>100% Free & Open Source Software, released under the MIT License.</sub>
+<sub>100% Free & Open Source Software, released under the Apache License 2.0 (see NOTICE).</sub>
 </div>
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). You may use, modify and redistribute this project, including commercially, provided you keep the copyright notice and the [NOTICE](NOTICE) file, credit the original project and author (earnerbaymalay), and state any changes you made. The name "PalexusOS" and related branding are not licensed for use as the name of a derivative product.
+
+If you build on PalexusOS, please link to https://github.com/earnerbaymalay/palexusOS in your README or credits screen.
+
+Some installer files remain under GPL-3.0-or-later; see [NOTICE](NOTICE).
