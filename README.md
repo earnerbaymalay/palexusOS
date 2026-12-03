@@ -60,6 +60,17 @@ PALEXUS SECURITY SUBSYSTEM // TTY7
 
 <p align="center"><img src="docs/assets/readme/divider.svg" width="100%" alt=""/></p>
 
+## Prerequisites
+
+| Tool | Version | Needed for |
+| --- | --- | --- |
+| Git | any | clone / dependencies |
+| Python 3 | 3.9+ | tooling scripts in `scripts/` |
+
+ISO builds have extra host requirements; see [QUICKSTART.md](QUICKSTART.md).
+
+Run `node scripts/prereqs.mjs` for a guided check: it reports what is missing, shows the exact install command for your OS and asks before running it (`--check` report-only, `--yes` accept all). No sibling repositories or specific folder layout are required.
+
 ## ◆ Why PalexusOS
 <sub><code>01 // CORE PHILOSOPHY</code></sub>
 

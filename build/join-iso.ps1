@@ -9,7 +9,7 @@
 
 .EXAMPLE
     .\build\join-iso.ps1
-    .\build\join-iso.ps1 -Directory C:\Users\Earn\Downloads
+    .\build\join-iso.ps1 -Directory $env:USERPROFILE\Downloads
 #>
 [CmdletBinding()]
 param(
