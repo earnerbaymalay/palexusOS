@@ -8,18 +8,20 @@ Provides:
 - TestOrchestrator: Unified testing framework
 """
 
-from setuptools import setup, find_packages
+from pathlib import Path
+
+from setuptools import find_packages, setup
 
 setup(
     name="palexus",
     version="0.1.0",
     description="PalexusOS: AI-native Linux distribution core modules (TokenRegistry, GateRegistry, DesktopEnvironment, TestOrchestrator)",
-    long_description=open("README.md").read(),
+    long_description=Path("README.md").read_text(encoding="utf-8"),
     long_description_content_type="text/markdown",
     author="earnerbaymalay",
     author_email="earnerbaymalay@gmail.com",
     url="https://github.com/earnerbaymalay/palexusOS",
-    license="MIT",
+    license="Apache-2.0",
     packages=find_packages(exclude=["tests", "docs", "build", "overlay", "packages", "scripts"]),
     python_requires=">=3.11",
     install_requires=[],
@@ -32,7 +34,7 @@ setup(
         "Environment :: Console",
         "Intended Audience :: Developers",
         "Intended Audience :: System Administrators",
-        "License :: OSI Approved :: MIT License",
+        "License :: OSI Approved :: Apache Software License",
         "Operating System :: Linux",
         "Programming Language :: Python :: 3",
         "Programming Language :: Python :: 3.11",
