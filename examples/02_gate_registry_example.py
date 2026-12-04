@@ -47,19 +47,12 @@ def failure_propagation() -> None:
         show(GateRegistry().run(Path(empty)))
 
 
-def self_test(registry: GateRegistry) -> None:
-    print("\n== Gate self-tests ==")
-    for name in registry.gates:
-        print(f"  {name:9} {'ok' if registry.test(name) else 'FAILED'}")
-
-
 def main() -> None:
     registry = GateRegistry()
     list_gates(registry)
     run_all()
     run_selected()
     failure_propagation()
-    self_test(registry)
 
 
 if __name__ == "__main__":

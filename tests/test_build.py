@@ -24,6 +24,7 @@ class TestPackageGate:
         gate = PackageGate()
         assert gate.dependencies == set()
 
+
 class TestISOGate:
     """Test ISO gate."""
 
@@ -37,6 +38,7 @@ class TestISOGate:
         gate = ISOGate()
         assert "package" in gate.dependencies
 
+
 class TestGraphicsGate:
     """Test graphics gate."""
 
@@ -49,6 +51,7 @@ class TestGraphicsGate:
         """GraphicsGate depends on package."""
         gate = GraphicsGate()
         assert "package" in gate.dependencies
+
 
 class TestBootGate:
     """Test boot gate."""
@@ -64,6 +67,7 @@ class TestBootGate:
         assert "iso" in gate.dependencies
         assert "graphics" in gate.dependencies
 
+
 class TestPerfGate:
     """Test performance gate."""
 
@@ -76,6 +80,7 @@ class TestPerfGate:
         """PerfGate depends on boot."""
         gate = PerfGate()
         assert "boot" in gate.dependencies
+
 
 class TestGateRegistry:
     """Test gate registry."""
