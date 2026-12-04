@@ -11,11 +11,13 @@ Architected for military-grade cyberdeck hardware aesthetics:
 7. Outputs studio-grade 512x512 / 1024x1024 assets without jagged or cropped artifacts.
 """
 
-import sys
 import math
-import numpy as np
+import sys
 from pathlib import Path
+
+import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+
 
 def create_chamfered_mask(w, h, c):
     """Generate high-precision antialiased chamfered mask."""
@@ -305,7 +307,6 @@ def extract_master_emblem(master_path):
 
 def warp_face(face_img, p_tl, p_tr, p_br, p_bl, out_size):
     """Warp textured face quad onto perspective polygon."""
-    fw, fh = face_img.size
     # Map (p_tl, p_tr, p_br, p_bl) to source rectangle
     # PIL transform QUAD takes (x0, y0, x1, y1, x2, y2, x3, y3) as destination corners
     # in order: top-left, bottom-left, bottom-right, top-right
@@ -322,7 +323,7 @@ def warp_face(face_img, p_tl, p_tr, p_br, p_bl, out_size):
             quad,
             resample=Image.Resampling.BILINEAR
         )
-    except Exception as e:
+    except (ValueError, OSError, RuntimeError):
         return Image.new("RGBA", out_size, (0, 0, 0, 0))
 
 def main():

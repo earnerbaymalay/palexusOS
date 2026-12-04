@@ -8,6 +8,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
+from typing import ClassVar
 
 
 class GateStatus(Enum):
@@ -57,7 +58,7 @@ class Gate(ABC):
 class PackageGate(Gate):
     """G1: Native package verification (PKGBUILD syntax)."""
 
-    EXPECTED_PKGBUILDS = [
+    EXPECTED_PKGBUILDS: ClassVar[list[str]] = [
         "packages/core/palexus-core/PKGBUILD",
         "packages/desktop/llm-quickfire-panel/PKGBUILD",
         "packages/desktop/palexus-themes/PKGBUILD",

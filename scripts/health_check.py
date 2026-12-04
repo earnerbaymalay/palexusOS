@@ -138,7 +138,7 @@ class HealthChecker:
             self.print_check("Token data loaded", data_ok)
 
             return True
-        except Exception as e:
+        except (OSError, ValueError, TypeError, KeyError, ImportError) as e:
             self.print_check("Token system", False, str(e))
             return False
 
@@ -164,7 +164,7 @@ class HealthChecker:
                 if not ok:
                     failed.append(name)
             return not failed
-        except Exception as e:
+        except (OSError, ValueError, RuntimeError, ImportError) as e:
             self.print_check("Gate system", False, str(e))
             return False
 
@@ -184,7 +184,7 @@ class HealthChecker:
             context = env.boot()
             self.print_check("Boot sequence runs", True, f"final phase: {context.phase.value}")
             return adapters_ok
-        except Exception as e:
+        except (OSError, ValueError, RuntimeError, ImportError) as e:
             self.print_check("Boot system", False, str(e))
             return False
 
@@ -222,10 +222,11 @@ class HealthChecker:
                 cwd=self.project_root,
                 capture_output=True,
                 timeout=30,
+                check=False,
             )
             type_check_ok = result.returncode == 0
             self.print_check("Type hints (mypy)", type_check_ok)
-        except Exception as e:
+        except (OSError, subprocess.SubprocessError) as e:
             self.print_check("Type hints (mypy)", False, str(e))
             type_check_ok = False
 
@@ -236,10 +237,11 @@ class HealthChecker:
                 cwd=self.project_root,
                 capture_output=True,
                 timeout=30,
+                check=False,
             )
             lint_ok = result.returncode == 0
             self.print_check("Linting (ruff)", lint_ok)
-        except Exception as e:
+        except (OSError, subprocess.SubprocessError) as e:
             self.print_check("Linting (ruff)", False, str(e))
             lint_ok = False
 
@@ -250,10 +252,11 @@ class HealthChecker:
                 cwd=self.project_root,
                 capture_output=True,
                 timeout=30,
+                check=False,
             )
             format_ok = result.returncode == 0
             self.print_check("Code formatting (black)", format_ok)
-        except Exception as e:
+        except (OSError, subprocess.SubprocessError) as e:
             self.print_check("Code formatting (black)", False, str(e))
             format_ok = False
 
@@ -317,7 +320,7 @@ class HealthChecker:
             self.print_check("Token access (<100ms)", access_ok, f"{access_duration*1000:.1f}ms")
 
             return load_ok and access_ok
-        except Exception as e:
+        except (OSError, ValueError, TypeError, ImportError) as e:
             self.print_check("Performance", False, str(e))
             return False
 
@@ -342,7 +345,7 @@ class HealthChecker:
         for name, check_func in checks:
             try:
                 check_func()
-            except Exception as e:
+            except (OSError, ValueError, TypeError, RuntimeError, ImportError, subprocess.SubprocessError) as e:
                 self.print_warning(f"Check '{name}' failed with exception: {e}")
 
         # Summary
@@ -376,7 +379,7 @@ class HealthChecker:
         for name, check_func in checks:
             try:
                 check_func()
-            except Exception as e:
+            except (OSError, ValueError, TypeError, RuntimeError, ImportError, subprocess.SubprocessError) as e:
                 self.print_warning(f"Check '{name}' failed: {e}")
 
         # Summary

@@ -3,7 +3,8 @@
 """
 
 import os
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ASSETS_DIR = os.path.dirname(os.path.abspath(__file__))
 BANNER_PATH = os.path.join(ASSETS_DIR, "palexus-banner.png")
@@ -59,10 +60,6 @@ def create_banner():
         "/usr/share/fonts/truetype/jetbrains-mono-zorin-os/JetBrainsMono-ExtraBold.ttf",
         "/usr/share/fonts/truetype/jetbrains-mono-zorin-os/JetBrainsMono-Bold.ttf",
         "/usr/share/fonts/TTF/JetBrainsMonoNerdFont-ExtraBold.ttf"
-    ]
-    font_reg_candidates = [
-        "/usr/share/fonts/truetype/jetbrains-mono-zorin-os/JetBrainsMono-Regular.ttf",
-        "/usr/share/fonts/TTF/JetBrainsMonoNerdFont-Regular.ttf"
     ]
     font_italic_candidates = [
         "/usr/share/fonts/truetype/jetbrains-mono-zorin-os/JetBrainsMono-Italic.ttf",

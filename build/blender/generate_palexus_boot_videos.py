@@ -9,10 +9,10 @@ Generates and renders procedural 3D boot sequence concepts:
 Aesthetic Palette: Catppuccin Mocha Mauve (#cba6f7) + Liquid Silver Chrome (#cdd6f4) + Obsidian (#11111b)
 """
 
+import argparse
+import math
 import os
 import sys
-import math
-import argparse
 
 try:
     import bpy

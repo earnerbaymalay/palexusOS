@@ -1,5 +1,8 @@
-import bpy
 import math
+
+import bpy
+
+
 def build_concept_3(wordmark="PALEXUS"):
     # 1. Initialize Scene
     bpy.ops.wm.read_factory_settings(use_empty=True)

@@ -1,13 +1,13 @@
-import os
-import sys
-import json
-import time
-import zipfile
 import hashlib
-import threading
+import json
+import os
 import subprocess
-import urllib.request
+import sys
+import threading
+import time
 import urllib.error
+import urllib.request
+import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 REPO = "earnerbaymalay/palexusOS"
@@ -117,7 +117,7 @@ def main():
         try:
             with open(PROGRESS_PATH, "r") as pf:
                 completed_chunks = set(json.load(pf))
-        except Exception:
+        except (OSError, json.JSONDecodeError, TypeError, ValueError):
             completed_chunks = set()
 
     chunks = []
@@ -136,34 +136,36 @@ def main():
         start_time = time.time()
         downloaded_bytes_session = 0
 
-        with open(ZIP_PATH, "r+b") as out_fp:
-            with ThreadPoolExecutor(max_workers=NUM_WORKERS) as executor:
-                futures = {
-                    executor.submit(download_chunk, c[0], c[1], c[2], sas_mgr, out_fp, file_lock): c
-                    for c in pending_chunks
-                }
+        with (
+            open(ZIP_PATH, "r+b") as out_fp,
+            ThreadPoolExecutor(max_workers=NUM_WORKERS) as executor,
+        ):
+            futures = {
+                executor.submit(download_chunk, c[0], c[1], c[2], sas_mgr, out_fp, file_lock): c
+                for c in pending_chunks
+            }
 
-                for future in as_completed(futures):
-                    chunk_idx, start_b, end_b = futures[future]
-                    try:
-                        future.result()
-                        with progress_lock:
-                            completed_chunks.add(chunk_idx)
-                            downloaded_bytes_session += (end_b - start_b + 1)
-                            # Save progress periodically
-                            if len(completed_chunks) % 5 == 0 or len(completed_chunks) == num_chunks:
-                                with open(PROGRESS_PATH, "w") as pf:
-                                    json.dump(list(completed_chunks), pf)
+            for future in as_completed(futures):
+                chunk_idx, start_b, end_b = futures[future]
+                try:
+                    future.result()
+                    with progress_lock:
+                        completed_chunks.add(chunk_idx)
+                        downloaded_bytes_session += (end_b - start_b + 1)
+                        # Save progress periodically
+                        if len(completed_chunks) % 5 == 0 or len(completed_chunks) == num_chunks:
+                            with open(PROGRESS_PATH, "w") as pf:
+                                json.dump(list(completed_chunks), pf)
 
-                            elapsed = time.time() - start_time
-                            mb_done = downloaded_bytes_session / (1024 * 1024)
-                            speed = mb_done / elapsed if elapsed > 0 else 0
-                            pct = len(completed_chunks) * 100 / num_chunks
-                            sys.stdout.write(f"\r[*] Progress: {pct:5.1f}% ({len(completed_chunks)}/{num_chunks}) | {speed:5.1f} MB/s")
-                            sys.stdout.flush()
-                    except Exception as e:
-                        print(f"\n[!] Chunk {chunk_idx} failed: {e}")
-                        raise
+                        elapsed = time.time() - start_time
+                        mb_done = downloaded_bytes_session / (1024 * 1024)
+                        speed = mb_done / elapsed if elapsed > 0 else 0
+                        pct = len(completed_chunks) * 100 / num_chunks
+                        sys.stdout.write(f"\r[*] Progress: {pct:5.1f}% ({len(completed_chunks)}/{num_chunks}) | {speed:5.1f} MB/s")
+                        sys.stdout.flush()
+                except Exception as e:
+                    print(f"\n[!] Chunk {chunk_idx} failed: {e}")
+                    raise
 
         print(f"\n[✓] All {num_chunks} chunks downloaded successfully!")
 
@@ -178,8 +180,8 @@ def main():
         os.remove(ZIP_PATH)
         if os.path.exists(PROGRESS_PATH):
             os.remove(PROGRESS_PATH)
-    except Exception:
-        pass
+    except OSError as e:
+        print(f"[!] Warning: failed to clean up temporary files: {e}")
 
     # Verify SHA256
     sums_file = os.path.join(OUT_DIR, "SHA256SUMS")

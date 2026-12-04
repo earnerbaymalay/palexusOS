@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Changed
+- Relicensed repository under Apache License 2.0 with `NOTICE` attribution terms
+- Untracked editor and AI-agent dotfiles (`.claude/`, `.cursor/`, `.vscode/`)
+- Resolved 41 legacy `ruff` lints across build, asset, and core Python modules and verified ISO gate scripts (`bash -n`)
+
 ### Added
 - Initial architecture design with 4 core modules
 - TokenRegistry for unified design token management (4 format exporters: CSS, Shell, Kitty, XFCE)
@@ -194,4 +199,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for:
 
 **Maintainer**: earnerbaymalay  
 **Repository**: https://github.com/earnerbaymalay/palexusOS  
-**License**: Apache 2.0 (assumed)
+**License**: Apache 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE))
