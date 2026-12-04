@@ -8,6 +8,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
+from typing import ClassVar
 
 
 class GateStatus(Enum):
@@ -57,7 +58,7 @@ class Gate(ABC):
 class PackageGate(Gate):
     """G1: Native package verification (PKGBUILD syntax)."""
 
-    EXPECTED_PKGBUILDS = [
+    EXPECTED_PKGBUILDS: ClassVar[list[str]] = [
         "packages/core/palexus-core/PKGBUILD",
         "packages/desktop/llm-quickfire-panel/PKGBUILD",
         "packages/desktop/palexus-themes/PKGBUILD",
@@ -78,7 +79,6 @@ class PackageGate(Gate):
         return GateResult(self.name, GateStatus.PASSED, "All PKGBUILDs valid")
 
 
-
 class ISOGate(Gate):
     """G2: ISO reproducibility and kernel config."""
 
@@ -91,7 +91,6 @@ class ISOGate(Gate):
         if not iso_script.exists():
             return GateResult(self.name, GateStatus.SKIPPED, "ISO build script pending")
         return GateResult(self.name, GateStatus.PASSED, "ISO config valid")
-
 
 
 class GraphicsGate(Gate):
@@ -108,7 +107,6 @@ class GraphicsGate(Gate):
         return GateResult(self.name, GateStatus.PASSED, "Graphics verified")
 
 
-
 class BootGate(Gate):
     """G4: Boot sequence and kernel hardening."""
 
@@ -123,7 +121,6 @@ class BootGate(Gate):
         return GateResult(self.name, GateStatus.PASSED, "Boot config valid")
 
 
-
 class PerfGate(Gate):
     """G5: Performance verification (ZRAM, kernel schedulers)."""
 
@@ -133,7 +130,6 @@ class PerfGate(Gate):
     def run(self, repo_root: Path) -> GateResult:
         """Verify performance configurations."""
         return GateResult(self.name, GateStatus.PASSED, "Perf config verified")
-
 
 
 class GateRegistry:

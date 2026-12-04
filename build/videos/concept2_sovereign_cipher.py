@@ -1,5 +1,8 @@
-import bpy
 import math
+
+import bpy
+
+
 def build_concept_2(wordmark="PALEXUS"):
     # 1. Initialize Fresh Scene
     bpy.ops.wm.read_factory_settings(use_empty=True)

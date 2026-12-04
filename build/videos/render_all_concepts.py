@@ -5,10 +5,9 @@ Renders Concepts 2, 3, and 4 to 1080p MP4 and WebM videos using Blender EEVEE,
 and generates Plymouth boot splash frame archives.
 """
 
-import os
+import subprocess
 import sys
 import time
-import subprocess
 from pathlib import Path
 
 VIDEO_DIR = Path(__file__).resolve().parent
@@ -67,10 +66,10 @@ print("==> Render complete!")
 """
 
 def render_concept(concept):
-    print(f"\n=======================================================")
+    print("\n=======================================================")
     print(f" Rendering: {concept['name']} ({concept['id']})")
     print(f" Description: {concept['desc']}")
-    print(f"=======================================================")
+    print("=======================================================")
 
     mp4_target = OUT_DIR / f"palexus_{concept['id']}.mp4"
     blend_target = OUT_DIR / f"palexus_{concept['id']}.blend"
@@ -96,7 +95,7 @@ bpy.ops.wm.save_as_mainfile(filepath='{blend_target}')
         "--", str(mp4_target)
     ]
     t0 = time.time()
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    res = subprocess.run(cmd, check=False, capture_output=True, text=True)
     dt = time.time() - t0
     
     if runner_path.exists():
@@ -111,7 +110,7 @@ bpy.ops.wm.save_as_mainfile(filepath='{blend_target}')
             "ffmpeg", "-y", "-v", "error", "-i", str(mp4_target),
             "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "30",
             "-an", str(webm_target)
-        ])
+        ], check=False)
         print(f"[SUCCESS] Converted WebM: {webm_target.name}")
         return True
     else:

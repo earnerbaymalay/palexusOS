@@ -37,6 +37,7 @@ class TokenRegistry:
         Raises:
             FileNotFoundError: If tokens file not found
             ValueError: If tokens JSON invalid or schema violated
+            TypeError: If a token section is not an object
         """
         self.tokens_file = Path(tokens_file)
         self._data: dict[str, Any] = {}
@@ -56,7 +57,8 @@ class TokenRegistry:
         """Validate token schema.
 
         Raises:
-            ValueError: If required fields missing or invalid
+            ValueError: If required fields are missing
+            TypeError: If a token section is not an object
         """
         required = {"colors", "typography", "spacing", "radius"}
         missing = required - set(self._data.keys())
@@ -64,9 +66,9 @@ class TokenRegistry:
             raise ValueError(f"Missing required token sections: {missing}")
         for key in ("colors", "typography", "spacing", "radius"):
             if not isinstance(self._data.get(key), dict):
-                raise ValueError(f"Token section '{key}' must be an object")
+                raise TypeError(f"Token section '{key}' must be an object")
         if "shadows" in self._data and not isinstance(self._data["shadows"], dict):
-            raise ValueError("Token section 'shadows' must be an object")
+            raise TypeError("Token section 'shadows' must be an object")
 
     def colors(self, category: str | None = None) -> dict[str, Any]:
         """Get color tokens.
